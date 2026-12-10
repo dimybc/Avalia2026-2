@@ -6,7 +6,7 @@ Projeto 39 · Exame / Recuperação 2026 · Turma 2A.
 - Chave Única: `E26-2A-C14A-9724-DF4F-F43A`.
 - URL_CLOUDFLARE: https://e26-2a-c14a-9724-df4f-f43a.pages.dev
 - Fork público: https://github.com/dimybc/Avalia2026-2
-- Pull Request oficial: **PENDENTE**.
+- Pull Request oficial: https://github.com/frankalcantara/Avalia2026-2/pull/132 — rascunho até concluir OAuth real.
 - Entrega no AVA: **PENDENTE**.
 - Licença: [MIT](LICENSE).
 
@@ -54,7 +54,7 @@ Referências: [bindings D1 no Pages](https://developers.cloudflare.com/pages/fun
 
 Deploy realizado na Cloudflare Pages (versão `a75edd43`) com Pages Functions e migração D1 remota aplicada. A API de saúde respondeu HTTP 200 e confirmou D1 conectado. Gravação anônima retorna 401; perfil não publicado retorna 404.
 
-A revisão executou 24 testes automatizados com sucesso. O login Discord ainda depende dos segredos DISCORD_CLIENT_ID e DISCORD_CLIENT_SECRET e do callback cadastrado no Developer Portal; não foi testado com uma conta real. A entrega completa permanece pendente de OAuth real, fork público, Pull Request e envio das URLs no AVA. O resultado do validador estrutural não significa que essas etapas externas foram concluídas.
+A revisão executou 24 testes automatizados com sucesso. O fork público foi criado na conta dimybc e o código foi enviado para sua branch main. O PR 132 foi aberto como rascunho, contendo exclusivamente esta pasta. O login Discord ainda depende dos segredos DISCORD_CLIENT_ID e DISCORD_CLIENT_SECRET e do callback cadastrado no Developer Portal; não foi testado com uma conta real. A entrega completa permanece pendente de OAuth real, PR pronto para avaliação e envio das URLs no AVA. O resultado do validador estrutural não significa que essas etapas externas foram concluídas.
 
 ## Dados e privacidade
 
