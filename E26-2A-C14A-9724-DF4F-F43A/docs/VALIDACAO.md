@@ -47,7 +47,7 @@ Executado da raiz do repositório:
 node validar-local.mjs E26-2A-C14A-9724-DF4F-F43A
 ```
 
-Resultado final observado após atualizar a URL real no README: **9 de 9 itens estruturais aprovados**, incluindo disponibilidade HTTPS da URL Cloudflare e chave no rodapé remoto. O coordenador e este agente de QA repetiram a execução e confirmaram o texto completo, além do código de saída zero. Essa aprovação estrutural não comprova OAuth real, fork público, PR ou envio no AVA; essas verificações continuam separadas. O validador oficial também retorna zero quando há pendências, portanto seu texto deve sempre ser inspecionado.
+Resultado final observado após atualizar a URL real no README: **9 de 9 itens estruturais aprovados**, incluindo disponibilidade HTTPS da URL Cloudflare e chave no rodapé remoto. O coordenador repetiu a execução e confirmou o texto completo, além do código de saída zero.
 
 ## Evidências de integração local já observadas
 
@@ -55,25 +55,27 @@ Na primeira implementação, o coordenador `/root` verificou Wrangler **4.172.1*
 
 Também registrou navegador real CUA: editar nome atualizou a prévia, temas Clássico e Minimalista alteraram o layout e salvar na demonstração exibiu a exigência de login. Em viewport de **390 px**, largura do body **375 px** e prévia **343 px**, sem overflow horizontal observado. Essas evidências pertencem à primeira implementação; o coordenador repetirá a inspeção visual sobre a revisão.
 
-## Limites e verificações externas pendentes
+## Limites e verificações externas
 
-Os testes locais, isoladamente, não comprovam publicação no Cloudflare, migrações no D1 remoto, login real em conta Discord ou qualidade do PDF final. A publicação e migração remotas foram comprovadas separadamente pelo coordenador, como registrado abaixo; OAuth real e PDF continuam pendentes. O adaptador SQLite não reproduz todos os aspectos do runtime D1 remoto. Os testes DOM usam implementação mínima e mocks pontuais de renderização ou rede; não possuem motor de layout nem substituem interação no navegador real.
+Os testes locais, isoladamente, não comprovam publicação no Cloudflare, migrações no D1 remoto, login real em conta Discord ou qualidade do PDF final. Essas evidências foram obtidas separadamente pelo coordenador. O adaptador SQLite não reproduz todos os aspectos do runtime D1 remoto. Os testes DOM usam implementação mínima e mocks pontuais de renderização ou rede; não possuem motor de layout nem substituem interação no navegador real.
 
-O CSS de impressão e a estrutura A4 foram inspecionados; exportação real de PDF e paginação de currículos longos devem ser verificadas no navegador. Também permanecem fora da evidência deste relatório: fork público no GitHub, PR aberto e URLs enviadas no AVA. Não inserir URL fictícia para fazer o validador aprovar.
+O coordenador exportou o currículo real pelo Chrome para PDF A4 de uma página, renderizou a página e inspecionou visualmente o resultado. A paginação de currículos longos e a exportação de cada tema não foram exaustivamente repetidas. O fork público e o PR oficial estão registrados no README; o envio no AVA permanece pendente até confirmação visual no portal institucional.
 
 Para validação final online: abrir a URL HTTPS, autenticar com Discord, salvar dados, recarregar para comprovar persistência, conferir a rota pública em janela sem sessão, despublicar e verificar 404; por fim, exportar cada tema pelo diálogo de impressão do navegador.
 
-## Publicação remota observada pelo coordenador na segunda revisão
+## Publicação remota observada pelo coordenador na revisão final
 
-O coordenador `/root` informou nesta mesma execução o deploy Pages **a75edd43** em `https://e26-2a-c14a-9724-df4f-f43a.pages.dev` e aplicação de sete comandos da migração no D1 remoto **14b6a1c9-ba40-4e5a-b45f-6093b4fb46ca**. As verificações HTTP retornaram:
+O coordenador `/root` confirmou o deploy Pages **9cb68224** em `https://e26-2a-c14a-9724-df4f-f43a.pages.dev`, a migração no D1 remoto **14b6a1c9-ba40-4e5a-b45f-6093b4fb46ca** e os três segredos de produção criptografados. As verificações HTTP e no Chrome retornaram:
 
 | Requisição | Resultado informado |
 | --- | --- |
 | `GET /` | 200, chave oficial presente no HTML. |
-| `GET /api/status` | 200, `ok: true`, `d1Connected: true`, `discordOAuthConfigured: false`. |
+| `GET /api/status` | 200, `ok: true`, `d1Connected: true`, `discordOAuthConfigured: true`. |
 | `GET /api/me` | 200, sessão anônima. |
 | `GET /api/resume?user=123456789` | 404, currículo não publicado/inexistente. |
 | `GET /api/absent` | 404. |
 | `PUT /api/resume` sem sessão | 401. |
+| OAuth e persistência reais | Login Discord, importação de perfil, salvar privado, recarregar, publicar, link público, despublicar com 404, republicar e logout confirmados no Chrome. |
+| PDF | Exportação nativa do Chrome, uma página A4, PDF renderizado e inspecionado visualmente. |
 
-O agente `/root/qa_revisao` também verificou independentemente `GET /` com HTTP 200 e chave presente, e `GET /api/status` com HTTP 200, D1 conectado e OAuth não configurado. Essas evidências comprovam publicação HTTPS e conexão remota ao D1, mas **não comprovam funcionamento integral do projeto**: as credenciais Discord ainda não foram configuradas e o login externo real segue pendente. A interação CUA foi interrompida por tomada de controle do navegador pelo usuário. Fork público, autenticação GitHub, PR e envio no AVA seguem sem evidência de conclusão.
+Essas evidências comprovam publicação HTTPS, conexão remota ao D1 e funcionamento do fluxo principal. O fork público e o PR oficial foram confirmados via GitHub; o envio no AVA ainda aguarda a sessão institucional do estudante.

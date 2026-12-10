@@ -6,7 +6,8 @@ Projeto 39 · Exame / Recuperação 2026 · Turma 2A.
 - Chave Única: `E26-2A-C14A-9724-DF4F-F43A`.
 - URL_CLOUDFLARE: https://e26-2a-c14a-9724-df4f-f43a.pages.dev
 - Fork público: https://github.com/dimybc/Avalia2026-2
-- Pull Request oficial: https://github.com/frankalcantara/Avalia2026-2/pull/132 — rascunho até concluir OAuth real.
+- Pull Request oficial: https://github.com/frankalcantara/Avalia2026-2/pull/132 — pronto para avaliação.
+- Currículo público de validação: https://e26-2a-c14a-9724-df4f-f43a.pages.dev/?user=763415884395708436
 - Entrega no AVA: **PENDENTE**.
 - Licença: [MIT](LICENSE).
 
@@ -52,9 +53,11 @@ Referências: [bindings D1 no Pages](https://developers.cloudflare.com/pages/fun
 
 ## Estado real da entrega em 10/12/2026
 
-Deploy realizado na Cloudflare Pages (versão `a75edd43`) com Pages Functions e migração D1 remota aplicada. A API de saúde respondeu HTTP 200 e confirmou D1 conectado. Gravação anônima retorna 401; perfil não publicado retorna 404.
+Deploy realizado na Cloudflare Pages (versão `9cb68224`) com Pages Functions e migração D1 remota aplicada. A API de saúde respondeu HTTP 200 e confirmou D1 conectado e Discord OAuth configurado. Os três segredos de produção estão criptografados na Cloudflare. Nenhum segredo foi incluído no Git.
 
-A revisão executou 24 testes automatizados com sucesso. O fork público foi criado na conta dimybc e o código foi enviado para sua branch main. O PR 132 foi aberto como rascunho, contendo exclusivamente esta pasta. O login Discord ainda depende dos segredos DISCORD_CLIENT_ID e DISCORD_CLIENT_SECRET e do callback cadastrado no Developer Portal; não foi testado com uma conta real. A entrega completa permanece pendente de OAuth real, PR pronto para avaliação e envio das URLs no AVA. O resultado do validador estrutural não significa que essas etapas externas foram concluídas.
+A revisão executou 24 testes automatizados com sucesso e o validador oficial aprovou os nove itens estruturais. O fork público foi criado na conta dimybc e o código foi enviado para sua branch main. O PR 132 contém exclusivamente esta pasta e foi marcado como pronto para avaliação.
+
+O coordenador verificou no Chrome o login real Discord, importação do perfil, salvamento privado, recarga com dados persistidos, compartilhamento, despublicação com HTTP 404 sem sessão, restauração da publicação e logout. Também exportou o currículo por impressão nativa do Chrome; o PDF A4 de uma página foi renderizado e inspecionado visualmente. O perfil de validação contém apenas dados confirmados do estudante e o projeto deste exame, sem formação ou experiência inventadas. A entrega das URLs no AVA permanece pendente até confirmação no portal institucional.
 
 ## Dados e privacidade
 
